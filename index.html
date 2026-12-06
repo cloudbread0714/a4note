@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self' ws:">
+<title>a4note</title>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="logo">①</div>
+    <div class="crumbs">
+      <span class="crumb-folder" id="crumbFolder"></span>
+      <button class="crumb-title" id="crumbTitle" title="노트 이름 바꾸기"></button>
+    </div>
+    <div class="save-pill" id="saveStatus"></div>
+    <div class="spacer"></div>
+    <div class="top-actions">
+      <button class="btn" id="btnVersions" title="버전 기록">버전 기록</button>
+      <button class="btn" id="btnOpen" title="열기 (⌘O)">열기</button>
+      <button class="btn" id="btnExport" title="노트·Markdown·PNG로 내보내기">파일로 저장 ▾</button>
+      <button class="btn" id="btnPrint" title="인쇄 (⌘P)">인쇄</button>
+      <button class="btn primary" id="btnPdf" title="PDF로 저장 (⌘⇧E)">PDF 저장</button>
+    </div>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="서식" id="toolbar"></div>
+
+  <div class="main">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-title"><span>과목</span><span class="side-actions"><button class="text-btn" id="btnFoldAll" title="과목 모두 접기/펴기">모두 접기</button><button class="icon-btn" id="btnAddFolder" title="과목 추가">＋</button></span></div>
+      <div class="tree" id="tree"></div>
+      <button class="new-note" id="btnNewNote">+ 새 노트</button>
+    </aside>
+
+    <section class="workspace" id="workspace">
+      <div class="stack" id="stack">
+        <div class="pages" id="pages"></div>
+        <div class="frames note-body" id="frames"></div>
+        <div class="editor-host" id="editorHost"></div>
+      </div>
+      <div class="overflow-warn" id="overflowWarn" hidden>점선으로 표시된 항목(그림·수식·긴 줄)이 한 단보다 길어요. 크기를 줄이거나 나눠 주세요.</div>
+    </section>
+
+    <aside class="palette" id="palette" hidden></aside>
+  </div>
+</div>
+<style id="layoutStyle"></style>
+<style id="pageStyle"></style>
+<script type="module" src="/src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a4note · 메인 화면 목업</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E6E4DF}
+a{color:#2F5BD3}a:hover{color:#1F3F9A}
+button{font-family:inherit;cursor:pointer}
+.tb{border:0;background:transparent;border-radius:6px;min-width:32px;height:32px;padding:0 8px;color:#22211F;font-size:13px}
+.tb:hover{background:#ECEAE5}
+.sep{width:1px;height:22px;background:#DCDAD4;margin:0 4px}
+.sym{border:1px solid #E4E2DC;background:#FFF;border-radius:6px;height:36px;font-size:17px;color:#22211F;padding:0}
+</style>
+</head>
+<body>
+<div style="min-height:100vh;display:flex;flex-direction:column;font-family:'Noto Sans KR',system-ui,sans-serif;color:#22211F;background:#E6E4DF">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 20px;background:#FFFFFF;border-bottom:1px solid #E4E2DC">
+  <div style="width:28px;height:28px;border-radius:7px;background:#22211F;color:#FFF;display:flex;align-items:center;justify-content:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:15px">①</div>
+  <div style="display:flex;flex-direction:column;line-height:1.25">
+    <span style="font-size:12px;color:#6B6964">클라우드 플랫폼 / 중간고사 대비</span>
+    <span style="font-size:14px;font-weight:700">02. Docker와 컨테이너</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#3D7A3A;background:#EAF4E8;padding:4px 10px;border-radius:99px">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+    자동 저장됨 19:39
+  </div>
+  <div style="flex:1 1 20px"></div>
+  <div style="display:flex;gap:6px;font-size:13px">
+    <button style="border:1px solid #DCDAD4;background:#FFF;border-radius:8px;padding:8px 12px;color:#22211F">버전 기록</button>
+    <button style="border:1px solid #DCDAD4;background:#FFF;border-radius:8px;padding:8px 12px;color:#22211F">파일로 저장</button>
+    <button style="border:0;background:#2F5BD3;color:#FFF;border-radius:8px;padding:8px 14px;font-weight:500">인쇄 · PDF</button>
+  </div>
+</header>
+
+<div role="toolbar" aria-label="서식" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px 16px;background:#FFFFFF;border-bottom:1px solid #DCDAD4">
+  <button class="tb" style="display:flex;align-items:center;gap:8px;border:1px solid #DCDAD4;min-width:132px;justify-content:space-between">소제목 ①<span style="color:#6B6964;font-size:10px">▼</span></button>
+  <span class="sep"></span>
+  <button class="tb" aria-label="굵게" style="font-weight:700">B</button>
+  <button class="tb" aria-label="기울임" style="font-style:italic;font-family:'Nanum Myeongjo',serif">I</button>
+  <button class="tb" aria-label="밑줄" style="text-decoration:underline">U</button>
+  <span class="sep"></span>
+  <button class="tb" aria-label="글자색 빨강" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1"><span style="font-weight:700">가</span><span style="width:16px;height:3px;background:#C62828;border-radius:2px"></span></button>
+  <button class="tb" aria-label="형광펜 노랑" style="display:flex;align-items:center;justify-content:center"><span style="background:#FFF3A3;padding:1px 5px;border-radius:3px;font-weight:700">가</span></button>
+  <span class="sep"></span>
+  <button class="tb">• 목록</button>
+  <button class="tb">- 하위</button>
+  <button class="tb">→ 화살표 줄</button>
+  <span class="sep"></span>
+  <button class="tb" style="display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18"/></svg>박스</button>
+  <button class="tb" style="display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M10 4v16"/></svg>표</button>
+  <button class="tb" style="display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>이미지</button>
+  <button class="tb"><span style="font-family:'Nanum Myeongjo',serif;font-style:italic;font-weight:700">∑</span> 수식</button>
+  <button class="tb" style="background:#E8EDFB;color:#1F3F9A;font-weight:500">⊕ 기호</button>
+  <span class="sep"></span>
+  <div role="group" aria-label="용지 모드" style="display:flex;border:1px solid #DCDAD4;border-radius:7px;overflow:hidden;font-size:12px">
+    <button style="border:0;padding:7px 10px;background:#22211F;color:#FFF">A4 2단</button>
+    <button style="border:0;border-left:1px solid #DCDAD4;padding:7px 10px;background:#FFF;color:#22211F">A4 1단</button>
+    <button style="border:0;border-left:1px solid #DCDAD4;padding:7px 10px;background:#FFF;color:#22211F">A5 반절</button>
+  </div>
+  <span style="margin-left:auto;font-size:12px;color:#6B6964">100%</span>
+</div>
+
+<main style="flex:1;display:flex;flex-wrap:wrap;align-items:stretch">
+
+  <nav aria-label="노트 목록" style="flex:0 0 200px;box-sizing:border-box;padding:18px 12px;background:#F7F6F3;border-right:1px solid #DCDAD4;font-size:13px;display:flex;flex-direction:column;gap:4px">
+    <div style="font-size:11px;font-weight:700;color:#6B6964;letter-spacing:.04em;padding:0 8px 6px">과목</div>
+    <div style="padding:7px 8px;font-weight:700">▾ 클라우드 플랫폼</div>
+    <a href="#" style="padding:6px 8px 6px 22px;color:#22211F;text-decoration:none">01. 클라우드 개념</a>
+    <a href="#" style="padding:6px 8px 6px 22px;color:#22211F;text-decoration:none;background:#E4E2DC;border-radius:6px;font-weight:500">02. Docker와 컨테이너</a>
+    <a href="#" style="padding:6px 8px 6px 22px;color:#22211F;text-decoration:none">03. 쿠버네티스</a>
+    <div style="padding:7px 8px;margin-top:6px">▸ 정보보호</div>
+    <div style="padding:7px 8px">▸ 알고리즘</div>
+    <button style="margin-top:16px;border:1px dashed #B9B7B0;background:transparent;border-radius:8px;padding:9px;color:#4A4843;font-size:13px">+ 새 노트</button>
+  </nav>
+
+  <section aria-label="A4 페이지 편집" style="flex:1 1 820px;min-width:0;box-sizing:border-box;padding:28px 20px 48px;display:flex;justify-content:center;overflow-x:auto">
+    <article style="position:relative;width:794px;flex:none;box-sizing:border-box;min-height:1123px;background:#FFF;box-shadow:0 1px 3px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.07);padding:48px 48px;font-family:'Nanum Myeongjo',serif;color:#333333;font-size:14.5px;line-height:1.6">
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;background-image:linear-gradient(#333,#333);background-size:1px 100%;background-position:center;background-repeat:no-repeat;min-height:1020px">
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <h1 style="margin:0;font-size:22px;font-weight:800;color:#222">02. Docker와 컨테이너</h1>
+
+          <h2 style="margin:6px 0 0;font-size:15px;font-weight:800;color:#222">⑰ Docker 핵심 개념</h2>
+          <div style="border:1px solid #333">
+            <div style="background:#E8E8E8;padding:3px 8px;font-weight:700;border-bottom:1px solid #333">1) Docker Image</div>
+            <div style="padding:5px 8px">
+              <div>- 애플리케이션 실행에 필요한 모든 구성</div>
+              <div style="padding-left:12px">- 코드 + 라이브러리 + 환경 설정</div>
+              <div>- <span style="background:#FFF3A3">실행 전 상태 (정적 파일)</span></div>
+            </div>
+            <div style="background:#E8E8E8;padding:3px 8px;font-weight:700;border-top:1px solid #333;border-bottom:1px solid #333">2) Docker Container</div>
+            <div style="padding:5px 8px">
+              <div>- 이미지를 실행한 상태</div>
+              <div>- “ 실행된 프로그램 ”</div>
+            </div>
+            <div style="background:#E8E8E8;padding:3px 8px;font-weight:700;border-top:1px solid #333;border-bottom:1px solid #333">3) Docker Layer</div>
+            <div style="padding:5px 8px">
+              <div>- Dockerfile 명령어 하나 = 레이어 하나</div>
+              <div>- 변경된 레이어만 다시 빌드</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:-8px;font-family:'Noto Sans KR',sans-serif;font-size:12px">
+            <button style="border:1px dashed #9DB2EC;background:#F5F8FE;color:#1F3F9A;border-radius:6px;padding:4px 10px">+ 머리줄</button>
+            <button style="border:1px dashed #C9C7C1;background:#FFF;color:#4A4843;border-radius:6px;padding:4px 10px">+ 새 박스</button>
+          </div>
+
+          <div style="border:1px solid #333">
+            <div style="background:#E8E8E8;padding:3px 8px;font-weight:700;border-bottom:1px solid #333">1) Docker Volume</div>
+            <div style="padding:5px 8px">
+              <div>- 컨테이너가 지워져도 데이터 유지</div>
+              <div>→ <span style="background:#FFF3A3">DB 데이터는 볼륨에 저장</span></div>
+            </div>
+            <div style="background:#E8E8E8;padding:3px 8px;font-weight:700;border-top:1px solid #333;border-bottom:1px solid #333">2) Bind Mount</div>
+            <div style="padding:5px 8px">
+              <div>- 호스트 폴더를 그대로 연결</div>
+            </div>
+          </div>
+
+          <h2 style="margin:8px 0 0;font-size:15px;font-weight:800;color:#222">⑱ 이미지 무결성과 암호화</h2>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div style="display:flex;gap:8px"><span>•</span><span>불변성 (immutability)</span></div>
+            <div style="padding-left:18px">- 생성된 이미지는 변경 ×</div>
+            <div style="padding-left:18px">→ <span style="color:#C62828">변경하려면 새 이미지로 다시 빌드</span></div>
+            <div style="display:flex;gap:8px;margin-top:6px"><span>•</span><span>XOR 암호화</span></div>
+            <div style="text-align:center;font-family:'Times New Roman',serif;font-style:italic;font-size:18px;color:#222;padding:6px 0;border:1px dashed #9DB2EC;border-radius:4px;background:#F5F8FE">C = P <span style="font-style:normal">⊕</span> K</div>
+            <div style="padding-left:18px;position:relative">- 같은 키로 한 번 더 <span style="background:#E3E9FA;border-radius:3px;padding:0 1px">⊕</span><span style="display:inline-block;width:2px;height:17px;background:#2F5BD3;vertical-align:-3px;margin-left:1px"></span></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <h2 style="margin:0;font-size:15px;font-weight:800;color:#222">⑲ 정렬 알고리즘 복잡도</h2>
+          <table style="border-collapse:collapse;width:100%;font-size:13.5px">
+            <thead><tr>
+              <th style="border:1px solid #333;padding:4px 6px;font-weight:400">구분</th>
+              <th style="border:1px solid #333;padding:4px 6px;font-weight:400">평균</th>
+              <th style="border:1px solid #333;padding:4px 6px;font-weight:400">최악</th>
+            </tr></thead>
+            <tbody>
+              <tr><td style="border:1px solid #333;padding:4px 6px">퀵 정렬</td><td style="border:1px solid #333;padding:4px 6px;font-family:'Times New Roman',serif;font-style:italic">O(n log n)</td><td style="border:1px solid #333;padding:4px 6px;font-family:'Times New Roman',serif;font-style:italic;background:#F9D3E3">O(n²)</td></tr>
+              <tr><td style="border:1px solid #333;padding:4px 6px">병합 정렬</td><td style="border:1px solid #333;padding:4px 6px;font-family:'Times New Roman',serif;font-style:italic">O(n log n)</td><td style="border:1px solid #333;padding:4px 6px;font-family:'Times New Roman',serif;font-style:italic">O(n log n)</td></tr>
+              <tr><td style="border:1px solid #333;padding:4px 6px">힙 정렬</td><td style="border:1px solid #333;padding:4px 6px;font-family:'Times New Roman',serif;font-style:italic">O(n log n)</td><td style="border:1px solid #333;padding:4px 6px;font-family:'Times New Roman',serif;font-style:italic">O(n log n)</td></tr>
+            </tbody>
+          </table>
+
+          <h2 style="margin:8px 0 0;font-size:15px;font-weight:800;color:#222">⑳ 서비스 가용성</h2>
+          <div style="display:flex;flex-direction:column;gap:2px;position:relative">
+            <div style="display:flex;gap:8px"><span>•</span><span><span style="background:#CDEFC4">가용성</span> : 서비스가 정상 동작하는 시간의 비율</span></div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Times New Roman',serif;font-style:italic;font-size:18px;color:#222;padding:8px 0">
+              <span style="font-family:'Nanum Myeongjo',serif;font-style:normal;font-size:14.5px">가용성</span><span>=</span>
+              <span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1.25">
+                <span style="padding:0 4px">MTBF</span>
+                <span style="border-top:1px solid #222;padding:0 4px">MTBF + MTTR</span>
+              </span>
+            </div>
+            <div style="padding-left:18px">- <span style="color:#6A3FB5">99.9%</span> ≈ 연간 약 8.76시간 중단 허용</div>
+            <div style="padding-left:18px">→ 이중화 ⇒ 가용성 ↑</div>
+          </div>
+
+          <h2 style="margin:8px 0 0;font-size:15px;font-weight:800;color:#222">㉑ 해시와 무결성 검사</h2>
+          <div style="display:flex;flex-direction:column;gap:2px;position:relative">
+            <div style="display:flex;gap:8px"><span>•</span><span>이미지 다이제스트 = SHA-256 해시</span></div>
+            <div style="padding-left:18px">- 내용이 1bit만 달라도 해시 값 변경</div>
+            <div style="padding-left:18px">→ <span style="background:#CDE6FA;outline:2px solid #2F5BD3;outline-offset:1px">pull 할 때 해시로 변조 여부 확인</span></div>
+            <div style="padding-left:18px">※ 해시 ≠ 암호화 (복호화 불가)</div>
+            <figure style="margin:14px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative">
+              <div style="position:relative;width:78%;outline:2px solid #2F5BD3;outline-offset:3px">
+                <div role="img" aria-label="붙여넣은 이미지 예시: Docker 이미지 레이어 그림" style="display:flex;flex-direction:column;gap:4px;padding:12px;background:#F4F4F2;border:1px solid #CFCCC5;font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#333">
+                  <div style="border:1px dashed #555;padding:5px;text-align:center;background:#FFF">Container Layer (R/W)</div>
+                  <div style="border:1px solid #555;padding:5px;text-align:center;background:#E8E8E8">COPY app/</div>
+                  <div style="border:1px solid #555;padding:5px;text-align:center;background:#E8E8E8">RUN pip install</div>
+                  <div style="border:1px solid #555;padding:5px;text-align:center;background:#E8E8E8">FROM python:3.12</div>
+                </div>
+                <span style="position:absolute;left:-7px;top:-7px;width:10px;height:10px;background:#FFF;border:2px solid #2F5BD3"></span>
+                <span style="position:absolute;right:-7px;top:-7px;width:10px;height:10px;background:#FFF;border:2px solid #2F5BD3"></span>
+                <span style="position:absolute;left:-7px;bottom:-7px;width:10px;height:10px;background:#FFF;border:2px solid #2F5BD3"></span>
+                <span style="position:absolute;right:-7px;bottom:-7px;width:10px;height:10px;background:#FFF;border:2px solid #2F5BD3"></span>
+              </div>
+              <figcaption style="font-size:13px;color:#444">그림 1. Docker 이미지 레이어 구조</figcaption>
+              <div role="toolbar" aria-label="이미지 편집" style="position:absolute;left:50%;transform:translateX(-50%);bottom:-46px;display:flex;align-items:center;gap:2px;padding:4px;background:#22211F;border-radius:9px;box-shadow:0 6px 18px rgba(0,0,0,.22);font-family:'Noto Sans KR',sans-serif;font-size:12px;white-space:nowrap">
+                <button style="border:0;background:transparent;color:#FFF;padding:5px 7px">25%</button>
+                <button style="border:0;background:#4A4843;color:#FFF;padding:5px 7px;border-radius:5px">50%</button>
+                <button style="border:0;background:transparent;color:#FFF;padding:5px 7px">100%</button>
+                <span style="width:1px;height:16px;background:#4A4843;margin:0 3px"></span>
+                <button style="border:0;background:transparent;color:#FFF;padding:5px 7px">가운데</button>
+                <button style="border:0;background:transparent;color:#FFF;padding:5px 7px">글 감싸기</button>
+                <button style="border:0;background:transparent;color:#FFF;padding:5px 7px">자르기</button>
+                <button style="border:0;background:transparent;color:#FFF;padding:5px 7px">캡션</button>
+              </div>
+            </figure>
+
+            <div role="toolbar" aria-label="선택한 글자 서식" style="position:absolute;left:10px;top:12px;display:flex;align-items:center;gap:2px;padding:4px;background:#22211F;border-radius:9px;box-shadow:0 6px 18px rgba(0,0,0,.22);font-family:'Noto Sans KR',sans-serif">
+              <button aria-label="굵게" style="border:0;background:transparent;color:#FFF;font-weight:700;width:28px;height:28px;font-size:13px">B</button>
+              <span style="width:1px;height:18px;background:#4A4843;margin:0 3px"></span>
+              <button aria-label="형광펜 노랑" style="width:20px;height:20px;border-radius:5px;border:0;background:#FFF3A3;margin:0 2px;padding:0"></button>
+              <button aria-label="형광펜 초록" style="width:20px;height:20px;border-radius:5px;border:0;background:#CDEFC4;margin:0 2px;padding:0"></button>
+              <button aria-label="형광펜 하늘" style="width:20px;height:20px;border-radius:5px;border:2px solid #FFF;background:#CDE6FA;margin:0 2px;padding:0"></button>
+              <button aria-label="형광펜 분홍" style="width:20px;height:20px;border-radius:5px;border:0;background:#F9D3E3;margin:0 2px;padding:0"></button>
+              <button aria-label="형광펜 주황" style="width:20px;height:20px;border-radius:5px;border:0;background:#FFDDB8;margin:0 2px;padding:0"></button>
+              <span style="width:1px;height:18px;background:#4A4843;margin:0 3px"></span>
+              <button aria-label="글자색 빨강" style="width:20px;height:20px;border-radius:99px;border:0;background:#E05252;margin:0 2px;padding:0"></button>
+              <button aria-label="글자색 파랑" style="width:20px;height:20px;border-radius:99px;border:0;background:#4C86E0;margin:0 2px;padding:0"></button>
+              <button aria-label="글자색 보라" style="width:20px;height:20px;border-radius:99px;border:0;background:#9670D6;margin:0 2px;padding:0"></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div role="status" style="position:absolute;left:120px;top:872px;display:flex;align-items:center;gap:10px;padding:7px 12px;background:#FFF;border:1px solid #CFCCC5;border-radius:9px;box-shadow:0 6px 18px rgba(30,28,24,.12);font-family:'Noto Sans KR',sans-serif;font-size:12.5px;color:#22211F">
+        <span style="font-size:16px">⊕</span>
+        <span><b style="font-weight:700">(+)</b> 를 ⊕ 로 바꿨어요</span>
+        <span style="color:#6B6964">Ctrl+Z 되돌리기</span>
+      </div>
+    </article>
+  </section>
+
+  <aside aria-label="기호 팔레트" style="flex:0 0 268px;box-sizing:border-box;background:#FFF;border-left:1px solid #DCDAD4;padding:16px;display:flex;flex-direction:column;gap:14px;font-size:13px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <span style="font-weight:700;font-size:14px">기호</span>
+      <button aria-label="기호 팔레트 닫기" style="border:0;background:transparent;font-size:16px;color:#6B6964;width:28px;height:28px">×</button>
+    </div>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#6B6964">검색
+      <input type="text" value="xor" style="border:1px solid #CFCCC5;border-radius:7px;padding:8px 10px;font-size:13px;font-family:inherit;color:#22211F">
+    </label>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:12px">
+      <button style="border:0;background:#22211F;color:#FFF;border-radius:99px;padding:5px 10px">암호·논리</button>
+      <button style="border:1px solid #DCDAD4;background:#FFF;border-radius:99px;padding:5px 10px;color:#22211F">원문자</button>
+      <button style="border:1px solid #DCDAD4;background:#FFF;border-radius:99px;padding:5px 10px;color:#22211F">도형</button>
+      <button style="border:1px solid #DCDAD4;background:#FFF;border-radius:99px;padding:5px 10px;color:#22211F">화살표</button>
+      <button style="border:1px solid #DCDAD4;background:#FFF;border-radius:99px;padding:5px 10px;color:#22211F">수학</button>
+      <button style="border:1px solid #DCDAD4;background:#FFF;border-radius:99px;padding:5px 10px;color:#22211F">그리스</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:12px;color:#6B6964">최근 사용</span>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px">
+        <button class="sym" aria-label="XOR">⊕</button><button class="sym">→</button><button class="sym">①</button><button class="sym">※</button><button class="sym">≠</button><button class="sym">○</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:12px;color:#6B6964">암호·논리</span>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px">
+        <button class="sym" style="border:2px solid #2F5BD3;background:#EDF1FC">⊕</button><button class="sym">⊗</button><button class="sym">‖</button><button class="sym">∘</button><button class="sym">≡</button><button class="sym">¬</button>
+        <button class="sym">∧</button><button class="sym">∨</button><button class="sym">⇒</button><button class="sym">⇔</button><button class="sym">φ</button><button class="sym">⁻¹</button>
+      </div>
+    </div>
+    <div style="border:1px solid #E4E2DC;border-radius:9px;padding:12px;background:#F7F6F3;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:26px;line-height:1">⊕</span><span style="font-weight:700">XOR · 배타적 논리합</span></div>
+      <div style="font-size:12px;color:#4A4843;line-height:1.55">빠른 입력 <b style="font-family:monospace;background:#FFF;border:1px solid #DCDAD4;border-radius:4px;padding:0 4px">(+)</b><br>예: C = P ⊕ K</div>
+    </div>
+    <div style="margin-top:auto;font-size:11.5px;color:#6B6964;line-height:1.6;border-top:1px solid #EDEBE6;padding-top:12px">
+      종이 위에서 바로 쳐도 돼요<br>
+      <span style="font-family:monospace">## </span> 소제목 ①  ·  <span style="font-family:monospace">* </span> 목록<br>
+      <span style="font-family:monospace">-&gt;</span> →  ·  <span style="font-family:monospace">(1)</span> ①  ·  <span style="font-family:monospace">\</span> 기호 검색
+    </div>
+  </aside>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "name": "a4note",
+  "productName": "a4note",
+  "version": "0.1.0",
+  "description": "수식·기호·형광펜을 빠르게 넣는 A4 2단 요약노트 편집기 (Mac 앱)",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "start": "vite build && electron .",
+    "test": "vitest run",
+    "dist": "vite build && electron-builder --mac --dir"
+  },
+  "devDependencies": {
+    "@fontsource/nanum-myeongjo": "^5.3.0",
+    "@tiptap/core": "^3.35.1",
+    "@tiptap/extension-bold": "^3.35.1",
+    "@tiptap/extension-italic": "^3.35.1",
+    "@tiptap/extension-table": "^3.35.1",
+    "@tiptap/extension-underline": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "jsdom": "^27.0.1",
+    "katex": "^0.19.1",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
+  },
+  "build": {
+    "appId": "com.a4note.app",
+    "productName": "a4note",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dir"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": null,
+      "darkModeSupport": false
+    },
+    "fileAssociations": [
+      {
+        "ext": "note",
+        "name": "a4note 노트",
+        "role": "Editor",
+        "icon": "build/icon.png"
+      }
+    ]
+  },
+  "author": "a4note"
+}
