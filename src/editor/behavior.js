@@ -547,6 +547,32 @@ export const NoteBehavior = Extension.create({
           return true
         },
 
+      // 박스 안 Shift+Enter: 지금 줄 바로 아래에 새 머리줄 (아래 내용은 새 머리줄 밑으로)
+      newBoxHead:
+        () =>
+        ({ state, tr, dispatch }) => {
+          const { $from, empty } = state.selection
+          if (!empty) return false
+          const s = state.schema
+          const node = $from.parent
+          if (node.type.name === 'boxHead') {
+            // 머리줄에서는 이 칸 뒤에 빈 칸 추가
+            const secEnd = $from.after($from.depth - 1)
+            tr.insert(secEnd, s.nodes.boxSection.create(null, s.nodes.boxHead.create()))
+            tr.setSelection(TextSelection.create(tr.doc, secEnd + 2))
+          } else if (node.type.name === 'paragraph' && $from.node(-1)?.type.name === 'boxSection') {
+            if (node.content.size === 0) {
+              splitSectionAt(tr, $from.before(), s)
+            } else {
+              const after = $from.after()
+              tr.insert(after, s.nodes.paragraph.create())
+              splitSectionAt(tr, after, s)
+            }
+          } else return false
+          if (dispatch) dispatch(tr.scrollIntoView())
+          return true
+        },
+
       exitBoxHere:
         () =>
         ({ state, tr, dispatch }) => {
@@ -622,6 +648,7 @@ export const NoteBehavior = Extension.create({
       Enter: () => handleEnter(ed()),
       Backspace: () => handleBackspace(ed()),
       'Mod-Enter': () => ed().commands.exitBoxHere(),
+      'Shift-Enter': () => ed().commands.newBoxHead(),
       Tab: () => {
         if (ed().isActive('table')) return false
         return shiftIndent(ed().state, ed().view.dispatch, 1)

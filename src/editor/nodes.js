@@ -1,7 +1,7 @@
 // 노트 문서 구조: 노드와 마크 정의
 import { Node, Mark, mergeAttributes } from '@tiptap/core'
 import { Table, TableRow, TableCell, TableHeader } from '@tiptap/extension-table'
-import { mathNodeView, figureNodeView, boxNodeView } from './nodeViews.js'
+import { mathNodeView, figureNodeView, boxNodeView, tableNodeView } from './nodeViews.js'
 
 const dataAttr = (name, def = null, opts = {}) => ({
   default: def,
@@ -66,7 +66,7 @@ export const Box = Node.create({
   content: 'boxSection+',
   defining: true,
   addAttributes() {
-    return { color: dataAttr('color', 'gray') }
+    return { color: dataAttr('color', 'gray'), width: dataAttr('width', 100), offset: dataAttr('offset', 0) }
   },
   parseHTML() {
     return [{ tag: 'div.box' }]
@@ -165,7 +165,7 @@ export const MathBlock = Node.create({
   },
 })
 
-/** 그림: 이미지 + 캡션(번호 자동) */
+/** 그림: 이미지 + 캡션 */
 export const Figure = Node.create({
   name: 'figure',
   group: 'block bodyblock',
@@ -196,7 +196,16 @@ export const Figure = Node.create({
 })
 
 // 표: 박스 안에도 넣을 수 있게, 칸에는 문단만
-export const NoteTable = Table.extend({ group: 'block bodyblock' }).configure({ resizable: false })
+// width: 단 너비에 대한 %, offset: 왼쪽 여백 % (박스와 같음). 열 너비는 칸의 colwidth 비율 → tableResize.js
+export const NoteTable = Table.extend({
+  group: 'block bodyblock',
+  addAttributes() {
+    return { ...this.parent?.(), width: dataAttr('width', 100), offset: dataAttr('offset', 0) }
+  },
+  addNodeView() {
+    return tableNodeView
+  },
+}).configure({ resizable: false })
 export const NoteTableCell = TableCell.extend({ content: 'paragraph+' })
 export const NoteTableHeader = TableHeader.extend({ content: 'paragraph+' })
 export { TableRow }

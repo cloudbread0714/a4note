@@ -1,4 +1,4 @@
-// 자동 번호: 챕터 01. / 소제목 ① / 작은 제목 1) / 번호 목록 1) / 박스 머리줄 1) / 그림 N.
+// 자동 번호: 챕터 01. / 소제목 ① / 작은 제목 1) / 번호 목록 1) / 박스 머리줄 1)
 import { Plugin, PluginKey } from '@tiptap/pm/state'
 import { Decoration, DecorationSet } from '@tiptap/pm/view'
 import { Extension } from '@tiptap/core'
@@ -8,14 +8,14 @@ const pad2 = (n) => String(n).padStart(2, '0')
 
 /**
  * 문서를 훑어 번호를 매긴다.
- * @returns {{pos:number, size:number, num:string, empty?:boolean}[]}
+ * @returns {{pos:number, size:number, num:string}[]}
  */
 export function computeNumbers(doc, meta = {}) {
   const out = []
   let chapter = (meta.chapterStart ?? 1) - 1
   let sub = (meta.subStart ?? 1) - 1
   let small = 0
-  let figure = 0
+  let seenChapter = false
 
   // 한 컨테이너(문서, 박스 칸, 표 칸) 안에서 번호 목록 세기
   const walkContainer = (node, basePos) => {
@@ -41,6 +41,9 @@ export function computeNumbers(doc, meta = {}) {
         const { level, start } = child.attrs
         if (level === 1) {
           chapter = start ?? chapter + 1
+          // 새 챕터 → 소제목 ①부터. 첫 챕터만 '소제목 시작 번호' 설정을 따른다
+          if (seenChapter) sub = 0
+          seenChapter = true
           small = 0
           out.push({ pos, size: child.nodeSize, num: `${pad2(chapter)}.` })
         } else if (level === 2) {
@@ -74,9 +77,6 @@ export function computeNumbers(doc, meta = {}) {
           }
           return true
         })
-      } else if (t === 'figure') {
-        figure += 1
-        out.push({ pos, size: child.nodeSize, num: `그림 ${figure}.`, empty: child.content.size === 0 })
       }
     })
   }
@@ -96,10 +96,7 @@ export function computeNumbers(doc, meta = {}) {
       return
     }
     setC([])
-    if (t === 'figure') {
-      figure += 1
-      out.push({ pos, size: child.nodeSize, num: `그림 ${figure}.`, empty: child.content.size === 0 })
-    } else if (t === 'table') {
+    if (t === 'table') {
       child.descendants((cell, cellOff) => {
         if (cell.type.name === 'tableCell' || cell.type.name === 'tableHeader') {
           walkContainer(cell, pos + 1 + cellOff + 1)
@@ -129,8 +126,6 @@ export const Numbering = Extension.create({
         doc,
         computeNumbers(doc, getMeta()).map((n) => {
           const attrs = { 'data-num': n.num }
-          if (n.num.startsWith('그림')) attrs.style = `--fignum: "${n.num}"`
-          if (n.empty) attrs['data-empty'] = ''
           return Decoration.node(n.pos, n.pos + n.size, attrs)
         }),
       )

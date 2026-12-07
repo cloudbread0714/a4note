@@ -59,9 +59,14 @@ editor.on('transaction', ({ transaction }) => {
     keepCaretVisible()
     clearTimeout(outlineTimer)
     outlineTimer = setTimeout(renderOutline, 300)
-  } else if (transaction.selectionSet) keepCaretVisible()
+  } else {
+    // 열 너비 끌기 미리보기·그림 캡션 보이기 등 높이가 바뀔 수 있음
+    layout.schedule()
+    if (transaction.selectionSet) keepCaretVisible()
+  }
   updateToolbar()
 })
+editor.on('relayout', () => layout.schedule())
 editor.on('update', () => markDirty())
 editor.on('autoConvert', ({ from, to }) => convertToast(from, to))
 editor.on('symbolSearch', () => {

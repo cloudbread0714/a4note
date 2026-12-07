@@ -3,6 +3,7 @@ import { matchSymbol, circled } from '../src/editor/symbols.js'
 import { convertSymbols, textToDoc } from '../src/editor/importText.js'
 import { computeLayout, pageGeometry } from '../src/editor/layout.js'
 import { computeNumbers } from '../src/editor/numbering.js'
+import { columnWidths } from '../src/editor/tableResize.js'
 import { createEditor } from '../src/editor/index.js'
 
 describe('기호 자동 변환', () => {
@@ -98,6 +99,86 @@ $$C = P \\oplus K$$
     const editor = createEditor({ element: el, content: textToDoc(SAMPLE), getMeta: () => ({ subStart: 17 }), isSymbolsOn: () => true, onPasteFiles() {} })
     const nums = computeNumbers(editor.state.doc, { subStart: 17 }).map((n) => n.num)
     expect(nums).toEqual(['01.', '⑰', '1)', '2)'])
+    editor.destroy()
+  })
+})
+
+describe('번호 초기화', () => {
+  it('챕터마다 소제목 ①부터, 소제목마다 작은 제목 1)부터', () => {
+    const el = document.createElement('div')
+    const editor = createEditor({ element: el, content: textToDoc('# A\n## a\n### x\n### y\n## b\n### z\n# B\n## c\n### w\n'), getMeta: () => ({}), isSymbolsOn: () => true, onPasteFiles() {} })
+    const nums = computeNumbers(editor.state.doc, {}).map((n) => n.num)
+    expect(nums).toEqual(['01.', '①', '1)', '2)', '②', '1)', '02.', '①', '1)'])
+    editor.destroy()
+  })
+})
+
+describe('박스·표 크기', () => {
+  const mk = (content) => {
+    const el = document.createElement('div')
+    return createEditor({ element: el, content, getMeta: () => ({}), isSymbolsOn: () => true, onPasteFiles() {} })
+  }
+
+  it('박스·표 너비·왼쪽 여백이 저장되고 다시 읽힘', () => {
+    const editor = mk(textToDoc('[box] 머리\n내용\n[/box]\n| a | b |\n|---|---|\n| 1 | 2 |\n'))
+    const tr = editor.state.tr
+    editor.state.doc.forEach((n, pos) => {
+      if (n.type.name === 'box' || n.type.name === 'table') tr.setNodeMarkup(pos, undefined, { ...n.attrs, width: 60, offset: 20 })
+    })
+    editor.view.dispatch(tr)
+    const again = mk(editor.getHTML())
+    const got = []
+    again.state.doc.forEach((n) => {
+      if (n.type.name === 'box' || n.type.name === 'table') got.push([n.type.name, n.attrs.width, n.attrs.offset])
+    })
+    expect(got).toEqual([['box', 60, 20], ['table', 60, 20]])
+    editor.destroy()
+    again.destroy()
+  })
+
+  it('열 너비는 모든 열이 정해졌을 때만 비율로', () => {
+    const editor = mk(textToDoc('| a | b | c |\n|---|---|---|\n| 1 | 2 | 3 |\n'))
+    const findTable = () => {
+      let found
+      editor.state.doc.forEach((n, pos) => {
+        if (n.type.name === 'table') found = { n, pos }
+      })
+      return found
+    }
+    let { n: table, pos } = findTable()
+    expect(columnWidths(table)).toBeNull()
+    const tr = editor.state.tr
+    table.forEach((row, ro) => row.forEach((cell, co, i) => tr.setNodeMarkup(pos + 1 + ro + 1 + co, undefined, { ...cell.attrs, colwidth: [[200, 100, 100][i]] })))
+    editor.view.dispatch(tr)
+    expect(columnWidths(findTable().n)).toEqual([200, 100, 100])
+    editor.destroy()
+  })
+
+  it('박스 안 Shift+Enter: 지금 줄 아래에 새 머리줄, 아래 줄은 새 머리줄 밑으로', () => {
+    const editor = mk(textToDoc('[box] 머리\n하나\n둘\n[/box]\n'))
+    let pos
+    editor.state.doc.descendants((n, p) => {
+      if (pos == null && n.type.name === 'paragraph' && n.textContent === '하나') pos = p + 3
+    })
+    editor.commands.setTextSelection(pos)
+    expect(editor.commands.newBoxHead()).toBe(true)
+    editor.commands.insertContent('새')
+    const secs = []
+    editor.state.doc.firstChild.forEach((sec) => {
+      const lines = []
+      sec.forEach((c) => lines.push((c.type.name === 'boxHead' ? 'H:' : '') + c.textContent))
+      secs.push(lines)
+    })
+    expect(secs).toEqual([['H:머리', '하나'], ['H:새', '둘']])
+    // 박스 밖에서는 아무 일도 안 함 (기본 줄바꿈)
+    editor.commands.setTextSelection(editor.state.doc.content.size - 1)
+    expect(editor.commands.newBoxHead()).toBe(false)
+    editor.destroy()
+  })
+
+  it('그림에는 번호가 붙지 않음', () => {
+    const editor = mk(textToDoc('# 장\n![](data:image/png;base64,AAAA)\n'))
+    expect(computeNumbers(editor.state.doc, {}).map((n) => n.num)).toEqual(['01.'])
     editor.destroy()
   })
 })

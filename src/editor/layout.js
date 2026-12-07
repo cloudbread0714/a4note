@@ -145,6 +145,11 @@ export function computeLayout(units, geo, pageGap = SCREEN_PAGE_GAP) {
   return { pos, pages: maxPage + 1, frames }
 }
 
+/** 박스·표 너비·왼쪽 여백 비율 (nodeView 가 박스는 --w-pct/--w-off, 표는 --t-pct/--t-off 로 준다) */
+const cssNum = (el, a, b) => parseFloat(el.style.getPropertyValue(a) || el.style.getPropertyValue(b))
+const groupPct = (el) => cssNum(el, '--w-pct', '--t-pct') || 1
+const groupOff = (el) => cssNum(el, '--w-off', '--t-off') || 0
+
 /** DOM → 배치 단위 목록 (단위마다 CSS 선택자 포함) */
 function collectUnits(root) {
   const units = []
@@ -256,18 +261,26 @@ export class PageLayout {
     const { units, groupEls } = collectUnits(this.view.dom)
     const { pos, pages, frames } = computeLayout(units, geo, origin)
 
+    // 박스·표 왼쪽 여백(px)
+    const groupDx = groupEls.map((g) => groupOff(g.el) * geo.colW)
+    for (const f of frames) f.x += groupDx[f.group]
     let css = ''
     for (let i = 0; i < pos.length; i++) {
       const p = pos[i]
-      css += `${units[i].sel}{left:${p.x.toFixed(2)}px;top:${p.y.toFixed(2)}px}`
+      const x = p.x + (units[i].group != null ? groupDx[units[i].group] : 0)
+      css += `${units[i].sel}{left:${x.toFixed(2)}px;top:${p.y.toFixed(2)}px}`
       if (p.overflow) css += `${units[i].sel}{outline:2px dashed #E0563B;outline-offset:2px}`
     }
-    // 박스 도구 막대: 박스 마지막 영역의 오른쪽 아래
+    // 박스 도구 막대: 박스 마지막 영역의 오른쪽 아래 / 너비 손잡이: 마지막 영역 오른쪽 가운데
     const lastFrame = new Map()
     for (const f of frames) lastFrame.set(f.group, f)
     groupEls.forEach((g, gi) => {
       const f = lastFrame.get(gi)
-      if (f && g.kind === 'box') css += `${g.sel}>.box-tools{left:${(f.x + geo.colW).toFixed(2)}px;top:${(f.y + f.h + 3).toFixed(2)}px}`
+      if (!f) return
+      const right = f.x + geo.colW * groupPct(g.el)
+      if (g.kind === 'box') css += `${g.sel}>.box-tools{left:${right.toFixed(2)}px;top:${(f.y + f.h + 3).toFixed(2)}px}`
+      const midY = (f.y + f.h / 2).toFixed(2)
+      css += `${g.sel}>.w-handle.l{left:${f.x.toFixed(2)}px;top:${midY}px}${g.sel}>.w-handle.r{left:${right.toFixed(2)}px;top:${midY}px}`
     })
     if (css !== this.lastCss) {
       this.styleEl.textContent = css
@@ -291,11 +304,13 @@ export class PageLayout {
     for (const f of frames) {
       const g = groupEls[f.group]
       const color = g.kind === 'box' ? g.el.dataset.color || 'gray' : ''
-      html += `<div class="frame frame-${f.kind}" style="left:${f.x.toFixed(2)}px;top:${f.y.toFixed(2)}px;width:${geo.colW.toFixed(2)}px;height:${Math.max(0, f.h).toFixed(2)}px"></div>`
+      const pct = groupPct(g.el)
+      const w = geo.colW * pct
+      html += `<div class="frame frame-${f.kind}" style="left:${f.x.toFixed(2)}px;top:${f.y.toFixed(2)}px;width:${w.toFixed(2)}px;height:${Math.max(0, f.h).toFixed(2)}px"></div>`
       if (f.repeat != null) {
         const src = units[f.repeat].el.cloneNode(true)
         src.removeAttribute('contenteditable')
-        const style = `left:${f.x.toFixed(2)}px;top:${f.y.toFixed(2)}px;width:${geo.colW.toFixed(2)}px`
+        const style = `left:${f.x.toFixed(2)}px;top:${f.y.toFixed(2)}px;width:${w.toFixed(2)}px;--w-pct:${pct}`
         if (f.kind === 'box') {
           src.insertAdjacentHTML('beforeend', '<span class="cont"> (계속)</span>')
           html += `<div class="repeat repeat-box box" data-color="${color}" style="${style}">${src.outerHTML}</div>`

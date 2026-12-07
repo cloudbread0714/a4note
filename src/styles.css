@@ -170,8 +170,8 @@ kbd { font-family: var(--ui-font); font-size: 11px; color: var(--muted); border:
 .box[data-color="p"] .box-head { background: #F9DCE8; }
 .box-head::before { content: attr(data-num) " "; }
 .ProseMirror .box-sec > * { position: absolute; margin-top: 0; margin-bottom: 0; }
-.ProseMirror .box-sec > .box-head { width: var(--col-w); }
-.ProseMirror .box-sec > :not(.box-head) { width: calc(var(--col-w) - 12pt); margin-left: 6pt; }
+.ProseMirror .box-sec > .box-head { width: calc(var(--col-w) * var(--w-pct, 1)); }
+.ProseMirror .box-sec > :not(.box-head) { width: calc(var(--col-w) * var(--w-pct, 1) - 12pt); margin-left: 6pt; }
 .ProseMirror .box-sec > .box-head + * { padding-top: 3pt; }
 .ProseMirror .box-sec > :last-child:not(.box-head) { padding-bottom: 3pt; }
 .box-tools { position: absolute; transform: translateX(-100%); display: none; gap: 4px; align-items: center; background: #fff; border: 1px solid var(--line2); border-radius: 7px; padding: 3px; font-family: var(--ui-font); font-size: 11.5px; z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
@@ -185,21 +185,31 @@ kbd { font-family: var(--ui-font); font-size: 11px; color: var(--muted); border:
 .box-tools .dot[data-color="p"] { background: #F9DCE8; }
 
 /* 표 (맨 위 표는 행 단위로 배치, 테두리 윗선은 frames 층에) */
-.note-body table { border-collapse: collapse; table-layout: fixed; width: 100%; margin: 4pt 0 6pt; font-size: 0.93em; }
+.note-body table { border-collapse: collapse; table-layout: fixed; width: calc(100% * var(--w-pct, 1)); margin: 4pt 0 6pt; font-size: 0.93em; }
 .ProseMirror .tableWrapper { margin: 4pt 0 6pt; }
 .ProseMirror .tableWrapper table { margin: 0; }
 .note-body th, .note-body td { border: 0.75px solid #333; padding: 2pt 5pt; vertical-align: top; position: relative; }
 .note-body th { font-weight: 400; text-align: center; background: #fff; }
 .note-body td p, .note-body th p { min-height: 1.5em; }
 .ProseMirror > .tableWrapper { left: 0; top: 0; width: var(--col-w); height: 0; margin: 0; }
-.ProseMirror > .tableWrapper > table { display: block; width: var(--col-w) !important; min-width: 0 !important; }
+.ProseMirror > .tableWrapper > table { display: block; width: calc(var(--col-w) * var(--w-pct, 1)) !important; min-width: 0 !important; }
 .ProseMirror > .tableWrapper > table > colgroup { display: none; }
 .ProseMirror > .tableWrapper > table > tbody { display: block; }
-.ProseMirror > .tableWrapper > table > tbody > tr, .repeat-table > tbody > tr { position: absolute; display: table; table-layout: fixed; width: var(--col-w); border-collapse: collapse; }
+.ProseMirror > .tableWrapper > table > tbody > tr, .repeat-table > tbody > tr { position: absolute; display: table; table-layout: fixed; width: calc(var(--col-w) * var(--w-pct, 1)); border-collapse: collapse; }
 .repeat-table { margin: 0; display: block; }
 .repeat-table > tbody { display: block; }
 .repeat-table > tbody > tr { position: static; }
 .ProseMirror > .tableWrapper td, .ProseMirror > .tableWrapper th, .repeat-table th, .repeat-table td { border-top: 0; }
+/* 너비 손잡이 (박스·표 오른쪽 가장자리) · 열 경계 끌기 */
+.w-handle { position: absolute; display: none; width: 8px; height: 26px; margin: -13px 0 0 -4px; border-radius: 4px; background: #fff; border: 1.5px solid var(--blue); cursor: ew-resize; z-index: 6; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.box:hover > .w-handle, .box:focus-within > .w-handle, .tableWrapper:hover > .w-handle, .tableWrapper:focus-within > .w-handle, body.w-resizing .w-handle { display: block; }
+.box-sec .tableWrapper { position: relative; }
+.box-sec .tableWrapper > table { margin-left: calc(100% * var(--t-off, 0)); }
+.box-sec .tableWrapper > .w-handle { top: 50%; }
+.box-sec .tableWrapper > .w-handle.l { left: calc(100% * var(--t-off, 0)); }
+.box-sec .tableWrapper > .w-handle.r { left: calc(100% * (var(--t-off, 0) + var(--t-pct, 1))); }
+.ProseMirror.col-resize, .ProseMirror.col-resize *, body.col-resizing, body.col-resizing * { cursor: col-resize !important; }
+body.w-resizing, body.w-resizing * { cursor: ew-resize !important; user-select: none; }
 .ProseMirror .selectedCell::after { content: ""; position: absolute; inset: 0; background: rgba(47,91,211,.12); pointer-events: none; }
 
 /* 수식 */
@@ -224,8 +234,9 @@ kbd { font-family: var(--ui-font); font-size: 11px; color: var(--muted); border:
 figure.selected .fig-handle { display: block; }
 figure.selected .fig-tools { display: flex; }
 .note-body figcaption { font-size: 0.86em; color: #555; margin-top: 3pt; min-height: 1.4em; }
-.note-body figcaption::before { content: var(--fignum, "") " "; }
-.ProseMirror figure[data-empty] figcaption::after { content: "캡션 입력"; color: #BDBAB3; }
+.ProseMirror figure[data-empty]:not(.selected, .editing) figcaption { min-height: 0; height: 0; margin: 0; overflow: hidden; }
+.ProseMirror figure[data-empty]:is(.selected, .editing) figcaption::before { content: "캡션 입력"; color: #BDBAB3; position: absolute; left: 0; right: 0; pointer-events: none; }
+.note-body figcaption { position: relative; }
 
 /* 단·쪽 나눔 표시 */
 .ProseMirror .page-break { height: 0; border-top: 1px dashed #8AA4E6; overflow: visible; }
@@ -306,10 +317,10 @@ mark[data-hl="o"] { background: #FFDDB8; }
 /* ───────── 인쇄 ───────── */
 body.printing .note-body p[data-kind="memo"],
 body.printing .ProseMirror .page-break,
-body.printing .box-tools, body.printing .fig-tools, body.printing .fig-handle,
+body.printing .box-tools, body.printing .fig-tools, body.printing .fig-handle, body.printing .w-handle,
 body.printing .page-num { display: none !important; }
 body.printing .ProseMirror > * { outline: none !important; }
-body.printing .ProseMirror figure[data-empty] figcaption { display: none; }
+body.printing .ProseMirror figure[data-empty] figcaption { display: none !important; }
 body.printing .ProseMirror-selectednode, body.printing .selected { outline: none !important; }
 body.mono .note-body mark { background: #E4E4E4 !important; }
 body.mono .ProseMirror [data-tc] { color: #000 !important; font-weight: 800; }
